@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { FiArrowDown, FiCode, FiZap } from 'react-icons/fi'
+import { FiArrowDown, FiCode, FiDownload, FiZap } from 'react-icons/fi'
+import { useEffect, useState } from 'react'
 
 /* Floating orb particles */
 const orbs = [
@@ -20,7 +21,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
 }
 
-const badges = ['MERN Stack', 'Full-Stack Developer']
+const badges = ['MERN Stack Developer']
 
 const floatVariants = {
   animate: {
@@ -36,6 +37,26 @@ const floatVariants = {
 }
 
 export default function Hero() {
+  const [resumeUrl, setResumeUrl] = useState('https://drive.google.com/file/d/1EHfF8bcdWE1mirgV6venQ7keziqgK5DP/view?usp=sharing')
+  const [openToWork, setOpenToWork] = useState(true)
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/resume')
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (active && data?.resume?.url) setResumeUrl(data.resume.url)
+      })
+      .catch(() => {})
+    fetch('/api/availability')
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (active && typeof data?.openToWork === 'boolean') setOpenToWork(data.openToWork)
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
+
   return (
     <section
       id="home"
@@ -92,12 +113,14 @@ export default function Hero() {
           animate="visible"
         >
           {/* Availability tag */}
-          <motion.div variants={itemVariants}>
-            <span className="section-tag">
-              <FiZap size={12} />
-              Available for opportunities
-            </span>
-          </motion.div>
+          {openToWork && (
+            <motion.div variants={itemVariants}>
+              <span className="section-tag">
+                <FiZap size={12} />
+                Open to opportunities
+              </span>
+            </motion.div>
+          )}
 
           {/* Badges */}
           <motion.div variants={itemVariants} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '28px' }}>
@@ -129,7 +152,7 @@ export default function Hero() {
             <span style={{ color: 'var(--text-primary)' }}>Sarker</span>
           </motion.h1>
 
-          {/* Tagline */}
+          {/* Role */}
           <motion.p variants={itemVariants} style={{
             fontFamily: 'var(--font-head)',
             fontWeight: 500,
@@ -138,9 +161,7 @@ export default function Hero() {
             marginBottom: '16px',
             letterSpacing: '-0.5px',
           }}>
-            Building{' '}
-            <span className="gradient-text-cyan">Scalable Full-Stack Solutions</span>
-            {' '}— one commit at a time.
+            MERN Stack Developer
           </motion.p>
 
           {/* Description */}
@@ -151,18 +172,23 @@ export default function Hero() {
             lineHeight: 1.8,
             marginBottom: '44px',
           }}>
-            Fresher MERN Stack Developer passionate about crafting high-performance web experiences
-            with clean architecture and modern JavaScript.
+            I build responsive full-stack web applications with React, Node.js, Express and MongoDB, with a focus on clean, maintainable code.
           </motion.p>
 
           {/* CTAs */}
           <motion.div variants={itemVariants} style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
             <a href="#projects" className="btn-primary">
               <FiCode size={16} />
-              View My Work
+              View Projects
             </a>
-            <a href="#contact" className="btn-outline">
-              Get In Touch
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline"
+            >
+              <FiDownload size={16} />
+              Download Resume
             </a>
           </motion.div>
         </motion.div>
@@ -293,7 +319,7 @@ export default function Hero() {
             </div>
 
             {/* Floating status chip */}
-            <motion.div
+            {openToWork && <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
               style={{
@@ -314,6 +340,7 @@ export default function Hero() {
             >
               💻 Open to Work
             </motion.div>
+            }
           </motion.div>
         </motion.div>
       </div>

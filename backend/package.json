@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "seed:admin": "node src/scripts/seedAdmin.js"
+    "seed:admin": "node src/scripts/seedAdmin.js",
+    "seed:projects": "node src/scripts/seedProjects.js",
+    "seed:skills": "node src/scripts/seedSkills.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

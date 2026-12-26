@@ -67,6 +67,22 @@ npm run seed:admin
 
 The seed script reads credentials from `backend/.env`. It does not print the password or MongoDB URI.
 
+## Seed existing projects
+
+```powershell
+npm run seed:projects
+```
+
+This imports the existing portfolio projects once. Re-running the command does not create duplicates.
+
+## Seed existing skills
+
+```powershell
+npm run seed:skills
+```
+
+This imports the existing portfolio skills once. Re-running the command does not create duplicates.
+
 ## Test login
 
 1. Start MongoDB access, the backend and the admin app.

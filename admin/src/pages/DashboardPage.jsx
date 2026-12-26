@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../services/authApi.js'
 
 export default function DashboardPage() {
@@ -20,7 +20,11 @@ export default function DashboardPage() {
       <aside className="sidebar">
         <div className="brand">&lt;Arin /&gt;</div>
         <nav aria-label="Admin navigation">
-          <span className="nav-item active">Dashboard</span>
+          <Link className="nav-item" to="/">Dashboard</Link>
+          <Link className="nav-item" to="/projects">Projects</Link>
+          <Link className="nav-item" to="/skills">Skills</Link>
+          <Link className="nav-item" to="/resume">Resume</Link>
+          <Link className="nav-item" to="/availability">Availability</Link>
         </nav>
         <button className="logout-button" type="button" onClick={handleLogout} disabled={loggingOut}>
           {loggingOut ? 'Logging out...' : 'Logout'}

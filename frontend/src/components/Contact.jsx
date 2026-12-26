@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { FaDownload } from 'react-icons/fa'
 import { FiGithub, FiLinkedin, FiMail, FiSend } from 'react-icons/fi'
+import { useEffect, useState } from 'react'
 
 const socials = [
   {
@@ -42,6 +43,19 @@ const socials = [
 ]
 
 export default function Contact() {
+  const [resumeUrl, setResumeUrl] = useState('https://drive.google.com/file/d/1EHfF8bcdWE1mirgV6venQ7keziqgK5DP/view?usp=sharing')
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/resume')
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (active && data?.resume?.url) setResumeUrl(data.resume.url)
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
+
   return (
     <section id="contact" className="section-pad flex flex-col items-center" style={{ position: 'relative', overflow: 'hidden' }}>
 
@@ -141,7 +155,7 @@ export default function Contact() {
           </p>
 
           <motion.a
-            href="https://drive.google.com/file/d/1EHfF8bcdWE1mirgV6venQ7keziqgK5DP/view?usp=sharing"
+            href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"

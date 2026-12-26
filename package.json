@@ -9,6 +9,8 @@
     "dev:admin": "npm --prefix admin run dev",
     "dev:backend": "npm --prefix backend run dev",
     "seed:admin": "npm --prefix backend run seed:admin",
+    "seed:projects": "npm --prefix backend run seed:projects",
+    "seed:skills": "npm --prefix backend run seed:skills",
     "dev": "concurrently -n frontend,admin,backend -c cyan,magenta,yellow \"npm run dev:frontend\" \"npm run dev:admin\" \"npm run dev:backend\""
   },
   "devDependencies": {
