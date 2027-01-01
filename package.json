@@ -1,20 +1,12 @@
 {
-  "name": "my-portfolio-monorepo",
+  "name": "my-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "install:all": "npm install --prefix frontend && npm install --prefix admin && npm install --prefix backend",
-    "build": "npm run build --prefix frontend && npm run build --prefix admin && node scripts/copy-admin-build.mjs",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "dev:admin": "npm --prefix admin run dev",
-    "dev:backend": "npm --prefix backend run dev",
-    "seed:admin": "npm --prefix backend run seed:admin",
-    "seed:projects": "npm --prefix backend run seed:projects",
-    "seed:skills": "npm --prefix backend run seed:skills",
-    "dev": "concurrently -n frontend,admin,backend -c cyan,magenta,yellow \"npm run dev:frontend\" \"npm run dev:admin\" \"npm run dev:backend\""
-  },
-  "devDependencies": {
-    "concurrently": "^9.2.1"
+    "install:frontend": "npm install --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "dev": "npm run dev --prefix frontend",
+    "lint": "npm run lint --prefix frontend"
   }
 }

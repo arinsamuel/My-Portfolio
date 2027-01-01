@@ -3,7 +3,6 @@ import { FaChartPie } from 'react-icons/fa'
 import { FiExternalLink, FiGithub, FiShoppingCart, FiUsers, FiCode } from 'react-icons/fi'
 import { IoLogoVercel } from 'react-icons/io5'
 import { RiNextjsLine } from 'react-icons/ri'
-import { useEffect, useState } from 'react'
 import {
   SiMongodb, SiReact,
   SiHtml5,
@@ -91,40 +90,6 @@ const cardVariants = {
       ease: [0.22, 1, 0.36, 1]
     }
   })
-}
-
-const techColors = {
-  'React': '#61DAFB',
-  'Next.js': '#ffffff',
-  'Next-JS': '#ffffff',
-  'Tailwind': '#06B6D4',
-  'JavaScript': '#F7DF1E',
-  'Javascript': '#F7DF1E',
-  'MongoDB': '#47A248',
-  'CSS': '#1572b6',
-  'HTML': '#e34f26',
-  'Recharts': '#47A248',
-  'Vercel': '#00dfd8',
-}
-
-function normalizeApiProject(project, index) {
-  const accents = ['#7c3aed', '#00d4ff', '#ec4899']
-  const accentColor = accents[index % accents.length]
-  return {
-    ...project,
-    id: project.id,
-    liveLink: project.liveUrl,
-    githubLink: project.githubUrl,
-    icon: project.type?.toLowerCase().includes('commerce') ? FiShoppingCart : FiCode,
-    accentColor,
-    glowColor: index === 0 ? 'rgba(124, 58, 237, 0.2)' : index === 1 ? 'rgba(0, 212, 255, 0.2)' : 'rgba(236, 72, 153, 0.2)',
-    gradient: `linear-gradient(135deg, ${accentColor}14, transparent)`,
-    techStack: (project.techTags || []).map(name => ({
-      name,
-      icon: name === 'React' ? SiReact : name === 'MongoDB' ? SiMongodb : name.includes('Next') ? RiNextjsLine : name === 'Tailwind' ? SiTailwindcss : name.includes('JavaScript') || name === 'Javascript' ? SiJavascript : name === 'CSS' ? SiCss : name === 'HTML' ? SiHtml5 : FiCode,
-      color: techColors[name] || '#ffffff',
-    })),
-  }
 }
 
 function ProjectCard({ project, index }) {
@@ -361,26 +326,6 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
-  const [visibleProjects, setVisibleProjects] = useState(projects)
-
-  useEffect(() => {
-    let active = true
-    fetch('/api/projects')
-      .then(response => {
-        if (!response.ok) throw new Error('Unable to load projects')
-        return response.json()
-      })
-      .then(data => {
-        if (!active || !Array.isArray(data.projects) || data.projects.length === 0) return
-        setVisibleProjects(data.projects.map(normalizeApiProject))
-      })
-      .catch(() => {})
-
-    return () => {
-      active = false
-    }
-  }, [])
-
   return (
     <section id="projects" style={{ padding: '100px 0', position: 'relative' }}>
       <div style={{
@@ -431,7 +376,7 @@ export default function Projects() {
           gap: '24px',
           alignItems: 'stretch'
         }}>
-          {visibleProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>

@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { SiMongodb, SiExpress, SiReact, SiNodedotjs, SiRedux, SiTypescript, SiJavascript, SiTailwindcss, SiNextdotjs, SiGit, SiFirebase, SiFramer } from 'react-icons/si'
 import { FiGithub } from 'react-icons/fi'
 import { MdVerifiedUser } from 'react-icons/md'
-import { useEffect, useState } from 'react'
 
 const coreTech = [
   { name: 'React.js', icon: SiReact, color: '#61DAFB' },
@@ -25,45 +24,6 @@ const extendedTech = [
 ]
 
 export default function TechStack() {
-  const [apiSkills, setApiSkills] = useState(null)
-
-  useEffect(() => {
-    let active = true
-    fetch('/api/skills')
-      .then(response => {
-        if (!response.ok) throw new Error('Unable to load skills')
-        return response.json()
-      })
-      .then(data => {
-        if (active && Array.isArray(data.skills) && data.skills.length > 0) setApiSkills(data.skills)
-      })
-      .catch(() => {})
-    return () => { active = false }
-  }, [])
-
-  const iconMap = {
-    React: { icon: SiReact, color: '#61DAFB' },
-    Node: { icon: SiNodedotjs, color: '#339933' },
-    Express: { icon: SiExpress, color: '#f7df1e' },
-    MongoDB: { icon: SiMongodb, color: '#47A248' },
-    Redux: { icon: SiRedux, color: '#764ABC' },
-    GitHub: { icon: FiGithub, color: '#ffffff' },
-    'Better Auth': { icon: MdVerifiedUser, color: '#00d4ff' },
-    'Next.js': { icon: SiNextdotjs, color: '#ffffff' },
-    TypeScript: { icon: SiTypescript, color: '#3178C6' },
-    JavaScript: { icon: SiJavascript, color: '#F7DF1E' },
-    Tailwind: { icon: SiTailwindcss, color: '#06B6D4' },
-    Git: { icon: SiGit, color: '#F05032' },
-    Firebase: { icon: SiFirebase, color: '#FFCA28' },
-    Framer: { icon: SiFramer, color: '#0055FF' },
-  }
-
-  const mappedSkills = apiSkills?.map(skill => ({
-    name: skill.name,
-    ...(iconMap[skill.icon] || { icon: FiGithub, color: '#ffffff' }),
-  }))
-  const activeCoreTech = mappedSkills ? mappedSkills.slice(0, 5) : coreTech
-  const activeExtendedTech = mappedSkills ? mappedSkills.slice(5) : extendedTech
   return (
     <section id="tech" className="section-pad" style={{ position: 'relative', overflow: 'hidden' }}>
 
@@ -128,7 +88,7 @@ export default function TechStack() {
           </motion.div>
 
           {/* Core Orbit Icons */}
-          {activeCoreTech.map((tech, i) => (
+          {coreTech.map((tech, i) => (
             <motion.div
               key={tech.name}
               style={{
@@ -148,12 +108,12 @@ export default function TechStack() {
                 duration: 20,
                 repeat: Infinity,
                 ease: 'linear',
-                delay: -i * (20 / activeCoreTech.length),
+                delay: -i * (20 / coreTech.length),
               }}
             >
               <motion.div
                 animate={{ rotate: -360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'linear', delay: -i * (20 / activeCoreTech.length) }}
+                transition={{ duration: 20, repeat: Infinity, ease: 'linear', delay: -i * (20 / coreTech.length) }}
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}
               >
                 <tech.icon size={28} color={tech.color} />
@@ -172,7 +132,7 @@ export default function TechStack() {
 
           {/* Custom orbit positioning logic using a wrapper */}
           <div style={{ position: 'absolute', width: '100%', height: '100%', pointerEvents: 'none' }}>
-            {activeCoreTech.map((tech, i) => (
+            {coreTech.map((tech, i) => (
               <motion.div
                 key={`orbit-${tech.name}`}
                 style={{
@@ -189,7 +149,7 @@ export default function TechStack() {
                   duration: 25,
                   repeat: Infinity,
                   ease: 'linear',
-                  delay: -i * (25 / activeCoreTech.length),
+                  delay: -i * (25 / coreTech.length),
                 }}
               >
                 <motion.div
@@ -206,7 +166,7 @@ export default function TechStack() {
                     boxShadow: `0 0 30px ${tech.color}20`,
                   }}
                   animate={{ rotate: -360 }}
-                  transition={{ duration: 25, repeat: Infinity, ease: 'linear', delay: -i * (25 / activeCoreTech.length) }}
+                  transition={{ duration: 25, repeat: Infinity, ease: 'linear', delay: -i * (25 / coreTech.length) }}
                 >
                   <tech.icon size={26} color={tech.color} />
                 </motion.div>
@@ -221,7 +181,7 @@ export default function TechStack() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
           gap: '20px',
         }}>
-          {activeExtendedTech.map(tech => (
+          {extendedTech.map(tech => (
             <motion.div
               key={tech.name}
               initial={{ opacity: 0, y: 20 }}

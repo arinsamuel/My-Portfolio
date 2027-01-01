@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { FiArrowDown, FiCode, FiDownload, FiZap } from 'react-icons/fi'
-import { useEffect, useState } from 'react'
 
 /* Floating orb particles */
 const orbs = [
@@ -37,25 +36,8 @@ const floatVariants = {
 }
 
 export default function Hero() {
-  const [resumeUrl, setResumeUrl] = useState('https://drive.google.com/file/d/1EHfF8bcdWE1mirgV6venQ7keziqgK5DP/view?usp=sharing')
-  const [openToWork, setOpenToWork] = useState(true)
-
-  useEffect(() => {
-    let active = true
-    fetch('/api/resume')
-      .then(response => response.ok ? response.json() : null)
-      .then(data => {
-        if (active && data?.resume?.url) setResumeUrl(data.resume.url)
-      })
-      .catch(() => {})
-    fetch('/api/availability')
-      .then(response => response.ok ? response.json() : null)
-      .then(data => {
-        if (active && typeof data?.openToWork === 'boolean') setOpenToWork(data.openToWork)
-      })
-      .catch(() => {})
-    return () => { active = false }
-  }, [])
+  const resumeUrl = 'https://drive.google.com/file/d/1EHfF8bcdWE1mirgV6venQ7keziqgK5DP/view?usp=sharing'
+  const openToWork = true
 
   return (
     <section
