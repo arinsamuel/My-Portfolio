@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { FaDownload } from 'react-icons/fa'
-import { FiGithub, FiLinkedin, FiMail, FiSend } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 import { useEffect, useState } from 'react'
 
 const socials = [

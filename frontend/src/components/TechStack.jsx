@@ -221,7 +221,7 @@ export default function TechStack() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
           gap: '20px',
         }}>
-          {activeExtendedTech.map((tech, i) => (
+          {activeExtendedTech.map(tech => (
             <motion.div
               key={tech.name}
               initial={{ opacity: 0, y: 20 }}

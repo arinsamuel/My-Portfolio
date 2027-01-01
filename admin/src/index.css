@@ -182,6 +182,61 @@ body {
   background: rgba(255, 255, 255, 0.025);
 }
 
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+.overview-card span,
+.overview-card small {
+  color: var(--text-muted);
+}
+
+.overview-card strong {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+}
+
+.dashboard-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.dashboard-error p {
+  margin: 0;
+}
+
+.dashboard-error button {
+  border: 0;
+  background: transparent;
+  color: #f9a8d4;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .loading-card {
   width: max-content;
   margin: 20vh auto;

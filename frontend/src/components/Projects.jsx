@@ -5,12 +5,10 @@ import { IoLogoVercel } from 'react-icons/io5'
 import { RiNextjsLine } from 'react-icons/ri'
 import { useEffect, useState } from 'react'
 import {
-  SiMongodb, SiReact, SiNodedotjs, SiSocketdotio,
-  SiStripe, SiRedux, SiJsonwebtokens,
+  SiMongodb, SiReact,
   SiHtml5,
   SiTailwindcss,
   SiJavascript,
-  SiMongoosedotws,
   SiCss
 } from 'react-icons/si'
 
@@ -117,7 +115,7 @@ function normalizeApiProject(project, index) {
     id: project.id,
     liveLink: project.liveUrl,
     githubLink: project.githubUrl,
-    icon: project.type?.toLower?.().includes('commerce') ? FiShoppingCart : FiCode,
+    icon: project.type?.toLowerCase().includes('commerce') ? FiShoppingCart : FiCode,
     accentColor,
     glowColor: index === 0 ? 'rgba(124, 58, 237, 0.2)' : index === 1 ? 'rgba(0, 212, 255, 0.2)' : 'rgba(236, 72, 153, 0.2)',
     gradient: `linear-gradient(135deg, ${accentColor}14, transparent)`,

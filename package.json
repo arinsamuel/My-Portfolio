@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "install:all": "npm install --prefix frontend && npm install --prefix admin && npm install --prefix backend",
+    "build": "npm run build --prefix frontend && npm run build --prefix admin && node scripts/copy-admin-build.mjs",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:admin": "npm --prefix admin run dev",
     "dev:backend": "npm --prefix backend run dev",

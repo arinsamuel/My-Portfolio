@@ -59,6 +59,25 @@ Local URLs:
 
 The admin Vite server proxies `/api` to `http://localhost:5000`, keeping the login cookie same-origin during development.
 
+## Vercel deployment
+
+Deploy the repository root. The root build installs all three applications, builds the portfolio and admin apps, and places the admin app under `/admin`. The API is served by the root `api/[...path].js` serverless function.
+
+Set these project environment variables in Vercel:
+
+```env
+MONGODB_URI=your-mongodb-uri
+MONGODB_DB_NAME=my_portfolio
+JWT_SECRET=your-long-random-secret
+ADMIN_EMAIL=your-admin@example.com
+ADMIN_PASSWORD=your-admin-password
+COOKIE_SECURE=true
+COOKIE_SAMESITE=lax
+TRUST_PROXY=true
+```
+
+For admin image and resume uploads, also set the `CLOUDINARY_*` variables from `backend/.env.example`. The database must be reachable from Vercel.
+
 ## Seed the admin
 
 ```powershell

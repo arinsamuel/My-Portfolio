@@ -157,10 +157,6 @@ export default function ProjectsPage() {
     } catch (requestError) {
       setError(requestError.message)
       applyRequestErrors(requestError)
-      setFieldErrors(current => ({
-        ...current,
-        image: 'Cloudinary is not configured. Upload an image URL instead.',
-      }))
     } finally {
       setSaving(false)
       if (fileInputRef.current) fileInputRef.current.value = ''

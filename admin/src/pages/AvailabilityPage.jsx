@@ -15,10 +15,16 @@ export default function AvailabilityPage() {
   }, [])
 
   async function save(next) {
-    setOpenToWork(next)
     setSaving(true)
     setError('')
-    try { await updateAvailability(next) } catch (requestError) { setError(requestError.message) } finally { setSaving(false) }
+    try {
+      await updateAvailability(next)
+      setOpenToWork(next)
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setSaving(false)
+    }
   }
 
   async function handleLogout() {
