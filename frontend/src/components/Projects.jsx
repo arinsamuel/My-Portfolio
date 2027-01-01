@@ -4,12 +4,10 @@ import { FiExternalLink, FiGithub, FiShoppingCart, FiUsers, FiCode } from 'react
 import { IoLogoVercel } from 'react-icons/io5'
 import { RiNextjsLine } from 'react-icons/ri'
 import {
-  SiMongodb, SiReact, SiNodedotjs, SiSocketdotio,
-  SiStripe, SiRedux, SiJsonwebtokens,
+  SiMongodb, SiReact,
   SiHtml5,
   SiTailwindcss,
   SiJavascript,
-  SiMongoosedotws,
   SiCss
 } from 'react-icons/si'
 
